@@ -1,0 +1,364 @@
+:root {
+  color-scheme: dark;
+  background: #101010;
+}
+
+body {
+  margin: 0;
+  color: #eee;
+}
+
+.postal {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 16rem;
+  overflow: hidden;
+  background: #161616;
+}
+
+.assets {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-wide {
+  display: none;
+}
+
+.greeting {
+  position: absolute;
+  z-index: 1;
+  top: max(7.5%, calc(env(safe-area-inset-top, 0px) + 1.25rem));
+  inset-inline: 0;
+  margin: 0;
+  font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: 0 2px 14px #080808c9;
+}
+
+.greeting span {
+  display: block;
+}
+
+.greeting-intro {
+  padding-left: 0.48em;
+  font-size: clamp(0.875rem, 3.6vw, 1.75rem);
+  line-height: 1.45;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: #cecece;
+}
+
+.greeting-title {
+  padding-inline: 0.16em;
+  font-size: clamp(2.9rem, min(16vw, 12vh), 7.5rem);
+  line-height: 0.99;
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+.grain {
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+
+.sky-mist {
+  animation: mist 28s ease-in-out infinite alternate;
+}
+
+.sky-mist:nth-of-type(even) {
+  animation-delay: -17s;
+}
+
+.flake {
+  opacity: var(--density);
+  animation: snow var(--duration) linear var(--delay) infinite;
+}
+
+.flake-near { filter: blur(0.7px); }
+
+.scarf-tail {
+  transform-box: fill-box;
+  transform-origin: right top;
+  animation: scarf 7.6s ease-in-out -2s infinite alternate;
+}
+
+.lantern {
+  transform-box: fill-box;
+  transform-origin: 48% 18%;
+  animation: lantern-sway 6.2s ease-in-out -3.1s infinite alternate;
+}
+
+.star-halo, .lantern-halo, .window, .tree-lights use {
+  animation: glow var(--pulse, 6.2s) ease-in-out var(--glow-delay, -1s) infinite alternate;
+}
+
+.star-halo { --glow-low: 0.57; --pulse: 7.4s; }
+.lantern-halo { --glow-low: 0.47; --pulse: 3.8s; }
+.window { --glow-low: 0.71; --pulse: 5.1s; --glow-delay: var(--window-delay, -1s); }
+.tree-lights use { --glow-low: 0.38; }
+.tree-lights use:nth-child(3n) { --pulse: 4.6s; --glow-delay: -2.2s; }
+.tree-lights use:nth-child(4n + 1) { --pulse: 7.3s; --glow-delay: -4.1s; }
+.tree-lights use:nth-child(5n + 2) { --glow-delay: -0.3s; }
+
+@keyframes snow {
+  0% { transform: translate(0, 0); opacity: 0; }
+  9% { opacity: var(--density); }
+  28% { transform: translate(calc(var(--wind) * 0.42), calc(var(--travel) * 0.28)); }
+  63% { transform: translate(calc(var(--wind) * 0.51), calc(var(--travel) * 0.63)); }
+  93% { opacity: var(--density); }
+  100% { transform: translate(var(--wind), var(--travel)); opacity: 0; }
+}
+
+@keyframes mist {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(5%); }
+}
+
+@keyframes glow {
+  from { opacity: var(--glow-low); }
+  to { opacity: 1; }
+}
+
+@keyframes scarf {
+  0%, 25% { transform: rotate(-3deg); }
+  58% { transform: rotate(2deg); }
+  100% { transform: rotate(5deg); }
+}
+
+@keyframes lantern-sway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+
+@media (orientation: landscape), (min-width: 64rem) and (min-aspect-ratio: 9/10) {
+  .scene-wide { display: block; }
+  .scene-tall { display: none; }
+
+  .greeting {
+    top: 27%;
+    left: max(7%, calc(env(safe-area-inset-left, 0px) + 1rem));
+    right: auto;
+    text-align: left;
+  }
+
+  .greeting-intro {
+    padding-left: 0.48em;
+    font-size: clamp(0.9rem, min(2.1vw, 4.4vh), 2.35rem);
+  }
+
+  .greeting-title {
+    padding-left: 0;
+    font-size: clamp(3rem, min(9.6vw, 17vh), 12rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .postal * { animation: none !important; }
+  .flake { transform: translateY(var(--rest)); }
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.has-depth .atmosphere { visibility: visible; }
+.has-depth .flake { display: none; }
+.has-depth .tree-lights use { animation: none; }
+
+/* Animaciones de la postal: cada grupo conserva sus coordenadas SVG originales. */
+.scene .moon-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lunar-drift 26s ease-in-out infinite alternate;
+}
+.scene .moon-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lunar-halo 8s ease-in-out infinite alternate;
+}
+.scene .moon-surface { animation: lunar-light 15s ease-in-out infinite alternate; }
+.scene .sky-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-star var(--star-time) ease-in-out var(--star-delay) infinite;
+}
+.scene .shooting-star {
+  opacity: 0;
+  animation: meteor var(--meteor-time) linear var(--meteor-delay) infinite;
+}
+.scene .sky-mist { animation-duration: 19s; }
+.scene .mist-secondary { animation: mist-back 36s ease-in-out -13s infinite alternate; }
+.scene .distant-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: distant-wind var(--tree-time) ease-in-out var(--tree-delay) infinite alternate;
+}
+.scene .bare-tree-motion {
+  transform-box: fill-box;
+  transform-origin: 53% 100%;
+  animation: bare-wind 11s ease-in-out -3s infinite alternate;
+}
+.scene .lantern { animation: lantern-swing 5.5s ease-in-out -2.2s infinite; }
+.scene .lantern-halo {
+  animation: lantern-flicker 3.7s ease-in-out -1s infinite;
+}
+.scene .smoke-wisp {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rise-smoke 8s ease-out var(--smoke-delay) infinite;
+}
+.scene .window {
+  animation: warm-window 5.7s ease-in-out var(--window-delay, -1s) infinite;
+}
+.scene .spiral-sheen {
+  animation: spiral-shine 9s ease-in-out -4s infinite alternate;
+}
+.scene .tree-wind {
+  transform-box: fill-box;
+  transform-origin: 51% 100%;
+  animation: fir-wind 8s ease-in-out -2s infinite;
+}
+.scene .ornament-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 3%;
+  animation: ornament-pendulum 3.5s ease-in-out infinite;
+}
+.scene .ornament-swing:nth-child(2n) { animation-duration: 4.3s; animation-delay: -1.5s; }
+.scene .ornament-swing:nth-child(3n) { animation-duration: 5.1s; animation-delay: -2.8s; }
+.scene .tree-lights use, .has-depth .scene .tree-lights use {
+  animation: fairy-light 3.8s ease-in-out infinite;
+}
+.scene .tree-lights use:nth-child(3n+1) { animation-duration: 3.1s; animation-delay: -2s; }
+.scene .tree-lights use:nth-child(3n+2) { animation-duration: 4.3s; animation-delay: -.9s; }
+.scene .tree-lights use:nth-child(4n) { animation-delay: -3.1s; }
+.scene .star-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-bloom 4.6s ease-in-out infinite alternate;
+}
+.scene .star-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-shimmer 5.5s ease-in-out infinite;
+}
+.scene .star-ray {
+  opacity: .12;
+  animation: ray-glow 2.9s ease-in-out var(--ray-delay) infinite alternate;
+}
+.scene .gift-wiggle {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: present-bounce 12s ease-in-out -5s infinite;
+}
+.scene .snowman-motion {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: snowman-breathe 6s ease-in-out infinite;
+}
+.scene .snow-arm {
+  transform-box: fill-box;
+}
+.scene .arm-left {
+  transform-origin: 95% 97%;
+  animation: arm-wave-left 9s ease-in-out -2s infinite;
+}
+.scene .arm-right {
+  transform-origin: 4% 98%;
+  animation: arm-wave-right 8s ease-in-out -1s infinite;
+}
+.scene .snow-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink-eyes 5.7s ease-in-out infinite;
+}
+.scene .snow-hat {
+  transform-box: fill-box;
+  transform-origin: 56% 90%;
+  animation: hat-nod 8s ease-in-out -1s infinite;
+}
+.scene .scarf-tail { animation: scarf-wave 4.1s ease-in-out -1s infinite; }
+.greeting-intro { animation: greeting-enter .9s cubic-bezier(.2,.7,.2,1) both, greeting-glow 7s ease-in-out 1s infinite alternate; }
+.greeting-title {
+  animation: greeting-enter 1.3s cubic-bezier(.2,.7,.2,1) .15s both,
+             title-shimmer 8s ease-in-out 1.5s infinite alternate;
+}
+@keyframes lunar-drift {
+  from { transform: translate(-3px, 0) scale(.995); }
+  to { transform: translate(5px, -9px) scale(1.018); }
+}
+@keyframes lunar-halo {
+  from { opacity: .48; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1.11); }
+}
+@keyframes lunar-light { from { opacity: .86; } to { opacity: 1; } }
+@keyframes twinkle-star {
+  0%,100% { opacity: calc(var(--star-bright) * .35); transform: scale(.78); }
+  43% { opacity: var(--star-bright); transform: scale(1.1); }
+  62% { opacity: calc(var(--star-bright) * 1.55); transform: scale(1.35); }
+}
+@keyframes meteor {
+  0%, 76% { opacity: 0; transform: translate(-70px, -35px); }
+  77% { opacity: .05; }
+  79% { opacity: .7; }
+  85% { opacity: 0; transform: translate(170px, 75px); }
+  100% { opacity: 0; transform: translate(170px, 75px); }
+}
+@keyframes mist-back { from { transform: translateX(5%); } to { transform: translateX(-6%); } }
+@keyframes distant-wind { from { transform: rotate(-1.8deg); } to { transform: rotate(2.7deg); } }
+@keyframes bare-wind { from { transform: rotate(-1deg) skewX(-.4deg); } to { transform: rotate(1.3deg) skewX(.6deg); } }
+@keyframes lantern-swing { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes lantern-flicker { 0%,100% { opacity: .52; } 20% { opacity: .91; } 36% { opacity: .65; } 71% { opacity: 1; } }
+@keyframes rise-smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  20% { opacity: .52; }
+  60% { opacity: .25; transform: translate(12px,-33px) scale(1.3); }
+  100% { opacity: 0; transform: translate(29px,-60px) scale(1.85); }
+}
+@keyframes warm-window { 0%,100% { opacity: .68; } 32% { opacity: 1; } 50% { opacity: .86; } 78% { opacity: .97; } }
+@keyframes spiral-shine { from { opacity: .58; } to { opacity: 1; } }
+@keyframes fir-wind { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg); } }
+@keyframes ornament-pendulum { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes fairy-light { 0%,100% { opacity: .25; } 40% { opacity: .95; } 65% { opacity: .72; } 82% { opacity: 1; } }
+@keyframes star-bloom { from { opacity: .46; transform: scale(.82); } to { opacity: 1; transform: scale(1.22); } }
+@keyframes star-shimmer { 0%,100% { transform: scale(.96) rotate(-3deg); } 50% { transform: scale(1.08) rotate(3deg); } }
+@keyframes ray-glow { from { opacity: .06; } to { opacity: .6; } }
+@keyframes present-bounce { 0%,72%,100% { transform: rotate(0); } 77% { transform: rotate(-3deg) translateY(-2px); } 81% { transform: rotate(2deg); } 85% { transform: rotate(-1.5deg); } 90% { transform: rotate(0); } }
+@keyframes snowman-breathe { 0%,100% { transform: scale(1,1) rotate(-.7deg); } 50% { transform: scale(.995,1.025) rotate(.8deg); } }
+@keyframes arm-wave-left { 0%,45%,100% { transform: rotate(0); } 58%,78% { transform: rotate(8deg); } 68%,88% { transform: rotate(-5deg); } }
+@keyframes arm-wave-right { 0%,32%,100% { transform: rotate(0); } 44%,66% { transform: rotate(-13deg); } 55%,77% { transform: rotate(5deg); } }
+@keyframes blink-eyes { 0%,43%,48%,78%,83%,100% { transform: scaleY(1); } 45%,80% { transform: scaleY(.12); } }
+@keyframes hat-nod { 0%,100% { transform: rotate(-1.5deg); } 25% { transform: rotate(2deg); } 63% { transform: rotate(-3deg); } 80% { transform: rotate(1deg); } }
+@keyframes scarf-wave { 0%,100% { transform: rotate(-7deg); } 30% { transform: rotate(4deg) skewX(-2deg); } 65% { transform: rotate(9deg); } }
+@keyframes greeting-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes greeting-glow { from { text-shadow: 0 2px 12px #080808aa; } to { text-shadow: 0 0 18px #c8c8c855, 0 2px 12px #080808dd; } }
+@keyframes title-shimmer { from { text-shadow: 0 2px 14px #080808c9; } to { text-shadow: 0 0 24px #eee4, 0 3px 12px #080808cc; } }
+.postal.is-paused *, .postal.is-paused *::before, .postal.is-paused *::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .postal *, .postal *::before, .postal *::after { animation: none !important; }
+  .scene .shooting-star, .scene .smoke-wisp { opacity: 0; }
+}
